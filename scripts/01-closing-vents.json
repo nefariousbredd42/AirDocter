@@ -1,0 +1,45 @@
+{
+  "id": "01-closing-vents",
+  "pillar": "HVAC myth",
+  "title": "Closing vents saves money?",
+  "scenes": [
+    {
+      "scene": "vent_close",
+      "say": "Closing vents in empty rooms to save money? It usually backfires."
+    },
+    {
+      "scene": "blower_ducts",
+      "say": "Your system's fan pushes about the same air no matter how many vents are open. Close some, and the pressure in your ducts goes up."
+    },
+    {
+      "scene": "duct_leak",
+      "say": "That extra pressure pushes air out of leaky duct joints, into your attic or crawlspace, and it makes the blower work harder.",
+      "args": {
+        "where": "ATTIC"
+      }
+    },
+    {
+      "scene": "coil_frost",
+      "say": "In cooling mode, low airflow can even freeze your coil."
+    },
+    {
+      "scene": "closing_card",
+      "say": "Want a cold room warmer? Fix the ducts, not the vents. Follow for one HVAC myth a day.",
+      "args": {
+        "tagline": "One HVAC myth a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Closing vents does NOT save money",
+    "description": "Closing vents in unused rooms raises duct pressure, leaks air into your attic, and can freeze your AC coil. Here's why.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#hvacmyths"
+    ]
+  }
+}

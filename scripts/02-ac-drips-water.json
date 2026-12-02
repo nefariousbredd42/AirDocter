@@ -1,0 +1,42 @@
+{
+  "id": "02-ac-drips-water",
+  "pillar": "How it works",
+  "title": "Why your AC drips water",
+  "scenes": [
+    {
+      "scene": "ac_puddle",
+      "say": "Your air conditioner is basically a dehumidifier that happens to make you cold."
+    },
+    {
+      "scene": "condense",
+      "say": "Warm room air crosses a coil that's colder than the dew point. Water in the air condenses on it, like a cold glass on a summer day."
+    },
+    {
+      "scene": "drain_pan",
+      "say": "That water drips into a pan, and drains out through a small pipe called the condensate line."
+    },
+    {
+      "scene": "pipe_clog",
+      "say": "When that line clogs with algae, the pan overflows. That's your puddle."
+    },
+    {
+      "scene": "closing_card",
+      "say": "Quick fix: pour a cup of vinegar down the line a few times a year. Follow for more.",
+      "args": {
+        "tagline": "How your home breathes"
+      }
+    }
+  ],
+  "post": {
+    "title": "Why is my AC leaking water?",
+    "description": "Your AC pulls water out of the air. When the condensate line clogs, it ends up on your floor. One cheap habit prevents it.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#diy"
+    ]
+  }
+}

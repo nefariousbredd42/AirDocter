@@ -1,0 +1,38 @@
+{
+  "id": "03-bigger-ac",
+  "pillar": "HVAC myth",
+  "title": "Is a bigger AC better?",
+  "scenes": [
+    {
+      "scene": "big_ac_house",
+      "say": "A bigger air conditioner will keep you cooler, right? Not quite."
+    },
+    {
+      "scene": "cycle_timeline",
+      "say": "An oversized unit cools the air so fast, it shuts off before it pulls the moisture out."
+    },
+    {
+      "scene": "meters",
+      "say": "So the room hits the temperature, but it feels clammy. And all that on and off wears the parts out faster."
+    },
+    {
+      "scene": "closing_card",
+      "say": "Right sized beats oversized. Ask your contractor for a load calculation, not a guess. Follow for more.",
+      "args": {
+        "tagline": "One HVAC myth a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Why a bigger AC can feel WORSE",
+    "description": "Oversized AC units short-cycle, leave humidity behind, and wear out faster. Ask for a load calculation.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#hvacmyths"
+    ]
+  }
+}

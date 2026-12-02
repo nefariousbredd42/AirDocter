@@ -1,0 +1,42 @@
+{
+  "id": "05-change-your-filter",
+  "pillar": "Maintenance",
+  "title": "The cheapest HVAC repair",
+  "scenes": [
+    {
+      "scene": "filter_pull",
+      "say": "This is the cheapest HVAC repair you'll ever do."
+    },
+    {
+      "scene": "blower_strain",
+      "say": "A dirty filter chokes your airflow. Your system runs longer, costs more, and in summer the coil can freeze."
+    },
+    {
+      "scene": "filter_arrow",
+      "say": "Check the size printed on the edge, and make sure the airflow arrow points toward the unit."
+    },
+    {
+      "scene": "calendar",
+      "say": "Check it every month, and replace it when it looks gray. Often every one to three months."
+    },
+    {
+      "scene": "closing_card",
+      "say": "Two minutes, a few dollars. Follow for more.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "The $5 fix that saves your AC",
+    "description": "A clogged air filter makes your system work harder and can freeze the coil. Check it monthly, arrow toward the unit.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#homemaintenance"
+    ]
+  }
+}

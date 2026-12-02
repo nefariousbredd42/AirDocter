@@ -1,0 +1,34 @@
+# AirDocter: shorts pipeline (prototype)
+
+Turns a script file into a finished vertical short (1080x1920, 30 fps, voiceover, word-by-word captions)
+plus a text file with the post title, description and hashtags. Everything runs locally and free.
+
+## Automatic rendering on GitHub
+Push a new or edited file in `scripts/` and the **Render shorts** workflow (Actions tab) renders every script.
+Download the finished videos from the run's **shorts** artifact. You can also start it by hand from the Actions tab.
+
+## Local setup (optional)
+    pip install -r requirements.txt
+    # ffmpeg must be installed (macOS: brew install ffmpeg)
+The Kokoro voice model (~350 MB) downloads automatically on the first run into ~/airdocter-models.
+
+## Render
+    python3 pipeline/render.py scripts/*.json --out renders
+About 20 seconds per short on a laptop CPU.
+
+## Write a new short
+Copy a file in scripts/ and edit it. Each scene has:
+- `scene`: an animation from pipeline/scenes.py (vent_close, blower_ducts, duct_leak, coil_frost, ac_puddle,
+  condense, drain_pan, pipe_clog, big_ac_house, cycle_timeline, meters, hood_smoke, grease_filter, checklist,
+  filter_pull, blower_strain, filter_arrow, calendar, closing_card, text_card)
+- `say`: the narration for that scene
+- `args`: optional settings (e.g. checklist items, closing tagline)
+Scene length follows the narration automatically. New visuals = a new function in scenes.py.
+
+## Voices
+Default `am_michael`. Try `--voice am_adam`, `bm_george` (British) or `af_heart` and `--speed 1.1`.
+Kokoro is Apache-2.0 licensed, so commercial use is allowed.
+
+## Rule
+Read every script before it is rendered and posted. Kitchen ventilation content stays at public safety and
+cleaning level only (no sizing, products, or employer know-how).

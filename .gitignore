@@ -1,0 +1,5 @@
+renders/
+__pycache__/
+*.onnx
+voices-*.bin
+.DS_Store

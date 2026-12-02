@@ -1,0 +1,53 @@
+{
+  "id": "04-kitchen-hood-filters",
+  "pillar": "Kitchen safety",
+  "title": "Why kitchens clean hood filters",
+  "scenes": [
+    {
+      "scene": "hood_smoke",
+      "say": "Every restaurant hood has metal filters. Here's why the cleaning schedule matters."
+    },
+    {
+      "scene": "grease_filter",
+      "say": "Cooking sends grease into the air. The filters catch a lot of it before it reaches the ductwork."
+    },
+    {
+      "scene": "grease_filter",
+      "say": "When filters clog, less smoke gets pulled away, and grease that builds up becomes fuel for a fire.",
+      "args": {
+        "dirty": 0.5,
+        "clog": true
+      }
+    },
+    {
+      "scene": "checklist",
+      "say": "Most kitchens clean filters on a regular schedule, and have the system professionally inspected, as local fire code requires.",
+      "args": {
+        "items": [
+          "Soak",
+          "Scrub",
+          "Dry",
+          "Reinstall"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Clean filters, safer kitchen. Follow for more kitchen safety tips.",
+      "args": {
+        "tagline": "Kitchen safety, explained"
+      }
+    }
+  ],
+  "post": {
+    "title": "Why restaurants clean their hood filters",
+    "description": "Hood filters catch grease before it reaches the ductwork. Skipping cleaning means more smoke and more fire risk. Follow local fire code for inspections.",
+    "hashtags": [
+      "#restaurant",
+      "#kitchensafety",
+      "#chef",
+      "#restaurantlife",
+      "#firesafety"
+    ]
+  }
+}
