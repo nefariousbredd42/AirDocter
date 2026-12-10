@@ -1,0 +1,90 @@
+name: Post to YouTube
+
+# Mon, Wed, Fri at 17:00 UTC. Edit the cron line to change the schedule.
+on:
+  schedule:
+    - cron: "0 17 * * 1,3,5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: post-youtube
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets are set
+        id: secrets
+        env:
+          ID: ${{ secrets.YT_CLIENT_ID }}
+          SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$ID" ] || [ -z "$SECRET" ] || [ -z "$TOKEN" ]; then
+            echo "::warning::YouTube secrets are not set yet. See POSTING.md. Nothing posted."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Pick next script
+        id: pick
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          next=$(python3 pipeline/post_youtube.py next)
+          echo "script=$next" >> "$GITHUB_OUTPUT"
+          if [ -z "$next" ]; then
+            echo "::warning::Every script in scripts/ is already posted. Add new scripts to keep posting."
+          else
+            echo "Next up: $next"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.script != ''
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install system packages
+        if: steps.pick.outputs.script != ''
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-inter libcairo2-dev pkg-config
+
+      - name: Install Python packages
+        if: steps.pick.outputs.script != ''
+        run: pip install -r requirements.txt google-api-python-client google-auth
+
+      - name: Cache voice model
+        if: steps.pick.outputs.script != ''
+        uses: actions/cache@v4
+        with:
+          path: ~/airdocter-models
+          key: kokoro-v1.0
+
+      - name: Render
+        if: steps.pick.outputs.script != ''
+        run: python pipeline/render.py "${{ steps.pick.outputs.script }}" --out renders
+
+      - name: Upload to YouTube
+        if: steps.pick.outputs.script != ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+        run: python pipeline/post_youtube.py upload "${{ steps.pick.outputs.script }}"
+
+      - name: Record what was posted
+        if: steps.pick.outputs.script != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posted.json
+          git commit -m "Posted ${{ steps.pick.outputs.script }} to YouTube [skip ci]"
+          git push
