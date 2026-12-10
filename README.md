@@ -7,6 +7,12 @@ plus a text file with the post title, description and hashtags. Everything runs 
 Push a new or edited file in `scripts/` and the **Render shorts** workflow (Actions tab) renders every script.
 Download the finished videos from the run's **shorts** artifact. You can also start it by hand from the Actions tab.
 
+## Weekly cycle
+Every week Claude proposes 5 new topics in the project thread. Once you approve them, Claude writes the
+scripts, renders the videos, adds the scripts here, and puts the finished videos in the project files
+(`airflow-channel/renders/`) so you can download them and post by hand on YouTube and TikTok.
+Topics already covered are the files in `scripts/`.
+
 ## Local setup (optional)
     pip install -r requirements.txt
     # ffmpeg must be installed (macOS: brew install ffmpeg)
