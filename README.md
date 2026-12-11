@@ -32,3 +32,23 @@ Kokoro is Apache-2.0 licensed, so commercial use is allowed.
 ## Rule
 Read every script before it is rendered and posted. Kitchen ventilation content stays at public safety and
 cleaning level only (no sizing, products, or employer know-how).
+
+## Free calculators site (`site/`)
+Plain HTML/JS, no build step. Published to https://nefariousbredd42.github.io/airdocter/ by
+`.github/workflows/pages.yml` on every push to `main` that touches `site/`.
+
+| Video | Tool |
+|---|---|
+| 01 Closing vents | `tools/closing-vents/` |
+| 02 AC drips water | `tools/ac-water/` |
+| 03 Bigger AC | `tools/ac-size/` |
+| 04 Kitchen hood filters (home only) | `tools/hood-filter/` |
+| 05 Change your filter | `tools/air-filter/` |
+
+- **Settings live in `site/assets/config.js`:** YouTube channel link, each tool's Short link (shows a "Watch" button),
+  and the Amazon Associates tag (turns on the shop links and the affiliate disclosure). Empty values stay hidden.
+- **Video descriptions link to their tool:** add `"tool": "<folder name>"` under `"post"` in a script, and
+  `render.py` adds a "Free calculator:" line to the posting text. Change `SITE_URL` in `render.py` if you buy a domain.
+- **New tool:** copy a folder in `site/tools/`, edit it, and add a card to `site/index.html`.
+- Test locally: `python3 -m http.server -d site` then open http://localhost:8000.
+- Kitchen tools stay at home cleaning and safety level: no commercial sizing, CFM rules or product picks.
