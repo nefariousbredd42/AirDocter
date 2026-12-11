@@ -28,7 +28,7 @@ GAP = 0.3          # silence between scenes, seconds
 LEAD = 0.2         # silence before the first line
 TAIL = 0.6         # hold on the last scene
 # Free calculators site; a script's "post": {"tool": "<name>"} adds a link line to its description.
-SITE_URL = "https://nefariousbredd42.github.io/airdocter"
+SITE_URL = "https://nefariousbredd42.github.io/AirDocter"
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 

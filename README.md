@@ -34,7 +34,7 @@ Read every script before it is rendered and posted. Kitchen ventilation content 
 cleaning level only (no sizing, products, or employer know-how).
 
 ## Free calculators site (`site/`)
-Plain HTML/JS, no build step. Published to https://nefariousbredd42.github.io/airdocter/ by
+Plain HTML/JS, no build step. Published to https://nefariousbredd42.github.io/AirDocter/ by
 `.github/workflows/pages.yml` on every push to `main` that touches `site/`.
 
 | Video | Tool |
