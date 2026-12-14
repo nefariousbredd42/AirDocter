@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens if I close vents? Calculator | AirDocter</title>
+<meta name="description" content="See how closing vents in unused rooms raises duct pressure, increases duct leakage and strains your blower.">
+<meta property="og:title" content="What happens if I close vents? Calculator">
+<meta property="og:description" content="See how closing vents in unused rooms raises duct pressure, increases duct leakage and strains your blower.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>What happens if I close vents?</h1>
+<p class="lede">Closing vents in empty rooms feels like it should save money. Enter your numbers and see what it really does.</p>
+<div class="card grid">
+  <div><label for="total">Supply vents in your home</label><input id="total" type="number" min="2" max="60" value="12"></div>
+  <div><label for="closed">Vents you'd close</label><input id="closed" type="number" min="0" max="59" value="3"></div>
+  <div><label for="fan">Blower type</label><select id="fan">
+    <option value="ecm">Variable speed (newer units)</option>
+    <option value="psc">Single speed (older units)</option>
+    <option value="unk">Not sure</option></select></div>
+  <div><label for="ducts">Your ducts</label><select id="ducts">
+    <option value="0.15">Mostly sealed</option>
+    <option value="0.25" selected>Typical (not sealed)</option>
+    <option value="0.35">Leaky / old</option></select></div>
+</div>
+<div class="card result" id="out"></div>
+<div class="video" data-tool="closing-vents"></div>
+<div class="card"><b>Better ways to fix a hot or cold room</b>
+<ul class="tips">
+<li>Seal and insulate duct joints in the attic or crawlspace (mastic or foil tape, not cloth duct tape).</li>
+<li>Have a tech check and balance airflow with the dampers at the main ducts, not the room vents.</li>
+<li>Keep return grilles clear and the filter clean so the system can breathe.</li>
+</ul>
+<p class="shop"><a data-amazon="duct mastic sealant">Duct mastic</a> · <a data-amazon="foil hvac tape ul 181">UL 181 foil tape</a></p>
+</div>
+<p class="note">How it works: about 40% of your system's static pressure is in the branch ducts and vents. Closing vents shrinks the open area, so that part of the pressure rises with the square of the airflow per open vent. Duct leaks grow roughly with pressure to the 0.6 power. These are rough, typical numbers for teaching, not a test of your home.</p>
+<script>
+liveCalc(function () {
+  const N = Math.max(2, +$("total").value || 0);
+  let k = Math.min(Math.max(0, +$("closed").value || 0), N - 1);
+  const fan = $("fan").value, leak0 = +$("ducts").value;
+  const P0 = 0.5, f = 0.4;                       // typical total external static (in. w.c.), branch share
+  const ratio = N / (N - k);                     // open-area reduction
+  let flow = 1, P;
+  if (fan === "psc") {
+    // single-speed fan: fan curve P = Pmax(1-(Q/Qmax)^2) meets system curve P = c*Q^2
+    const Pmax = 0.9, Qmax = 1 / Math.sqrt(1 - P0 / Pmax);
+    const c1 = P0 * ((1 - f) + f * ratio * ratio); // system coefficient at Q=1
+    flow = Math.sqrt(Pmax / (c1 + Pmax / (Qmax * Qmax)));
+    P = c1 * flow * flow;
+  } else {
+    P = P0 * ((1 - f) + f * ratio * ratio);       // variable speed holds airflow, pressure rises
+  }
+  const leak1 = Math.min(0.6, leak0 * Math.pow(P / P0, 0.6));
+  const delivered0 = 1 - leak0, delivered1 = flow * (1 - leak1);
+  const perVent = delivered1 * N / (N - k);
+  const pctP = (P / P0 - 1) * 100;
+  const cls = P > 0.8 ? "bad" : P > 0.6 ? "warn" : "ok";
+  const verdict = k === 0 ? '<span class="ok">All vents open. This is how your system was designed to run.</span>'
+    : P > 0.8 ? '<span class="bad">Too many closed. Expect noise, a strained blower, and risk of a frozen coil.</span>'
+    : P > 0.6 ? '<span class="warn">Above most manufacturers\' 0.5 in. rating. Your blower works harder and ducts leak more.</span>'
+    : '<span class="warn">Small effect, but no real savings: the air goes elsewhere, much of it into leaks.</span>';
+  const fanNote = fan === "psc" ? "Total airflow drops by " + Math.round((1 - flow) * 100) + "%, which can freeze the AC coil in summer."
+    : fan === "ecm" ? "Your blower speeds up to push the same air, using more electricity."
+    : "Variable-speed blowers use more power; single-speed blowers lose airflow. Either way you don't save.";
+  $("out").innerHTML = '<div class="big ' + cls + '">+' + Math.round(pctP) + '% <small>duct pressure</small></div>' +
+    "<p>" + verdict + "</p>" +
+    '<div class="stats">' +
+    '<div class="stat"><b>' + P.toFixed(2) + ' in.</b><span>static pressure (was ' + P0.toFixed(2) + ')</span></div>' +
+    '<div class="stat"><b>' + Math.round(leak1 * 100) + '%</b><span>of air lost to duct leaks (was ' + Math.round(leak0 * 100) + '%)</span></div>' +
+    '<div class="stat"><b>' + Math.round((delivered1 / delivered0 - 1) * 100) + '%</b><span>change in air reaching rooms</span></div>' +
+    '<div class="stat"><b>+' + Math.round((perVent / delivered0 - 1) * 100) + '%</b><span>air out of each open vent</span></div>' +
+    "</div><p class=note>" + fanNote + "</p>";
+});
+</script>
+</main>
+</body>
+</html>

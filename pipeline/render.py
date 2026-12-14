@@ -27,6 +27,8 @@ SR = 24000
 GAP = 0.3          # silence between scenes, seconds
 LEAD = 0.2         # silence before the first line
 TAIL = 0.6         # hold on the last scene
+# Free calculators site; a script's "post": {"tool": "<name>"} adds a link line to its description.
+SITE_URL = "https://nefariousbredd42.github.io/airdocter"
 MODEL_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 
 
@@ -183,8 +185,11 @@ def render(script_path, out_dir, tts, voice, speed):
 
     # 4. posting text
     post = script.get("post", {})
+    desc = post.get("description", "")
+    if post.get("tool"):
+        desc += f"\n\nFree calculator: {SITE_URL}/tools/{post['tool']}/"
     with open(os.path.join(out_dir, sid + ".txt"), "w") as fh:
-        fh.write(post.get("title", script["title"]) + "\n\n" + post.get("description", "") + "\n\n"
+        fh.write(post.get("title", script["title"]) + "\n\n" + desc + "\n\n"
                  + " ".join(post.get("hashtags", [])) + "\n")
     print(f"   {mp4}  {total:.1f}s")
 

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How much water does my AC remove? Calculator | AirDocter</title>
+<meta name="description" content="Estimate how many gallons of water your air conditioner pulls out of the air each day, and why it drips.">
+<meta property="og:title" content="How much water does my AC remove? Calculator">
+<meta property="og:description" content="Estimate how many gallons of water your air conditioner pulls out of the air each day, and why it drips.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>How much water does my AC remove?</h1>
+<p class="lede">Your AC is a dehumidifier that also makes you cold. See how much water it pulls out of your air each day.</p>
+<div class="card grid">
+  <div><label for="tons">AC size</label><select id="tons">
+    <option value="1.5">1.5 ton (18,000 BTU)</option><option value="2">2 ton (24,000 BTU)</option>
+    <option value="2.5">2.5 ton (30,000 BTU)</option><option value="3" selected>3 ton (36,000 BTU)</option>
+    <option value="3.5">3.5 ton (42,000 BTU)</option><option value="4">4 ton (48,000 BTU)</option>
+    <option value="5">5 ton (60,000 BTU)</option></select></div>
+  <div><label for="hours">Hours the AC runs per day</label><input id="hours" type="number" min="0" max="24" step="0.5" value="10"></div>
+  <div><label for="temp">Indoor temperature (°F)</label><input id="temp" type="number" min="60" max="90" value="75"></div>
+  <div><label for="rh">Indoor humidity (%)</label><input id="rh" type="number" min="20" max="90" value="55"></div>
+</div>
+<div class="card result" id="out"></div>
+<div class="video" data-tool="ac-water"></div>
+<div class="card"><b>Puddle near your indoor unit?</b>
+<ul class="tips">
+<li>The drain line is probably clogged with algae. Pour a cup of white vinegar into the line's access port a few times a year.</li>
+<li>Check the drain pan for cracks or rust.</li>
+<li>If a float switch shut your AC off, clearing the line usually brings it back.</li>
+<li>Ice on the pipes or coil is a different problem: turn the AC off and change the filter, then call a pro if it returns.</li>
+</ul>
+<p class="shop"><a data-amazon="ac condensate drain line cleaner">Drain line cleaner</a> · <a data-amazon="condensate pan tablets">Pan tablets</a> · <a data-amazon="wet dry vac">Wet/dry vac</a></p>
+</div>
+<p class="note">How it works: about 400 cubic feet of air per minute per ton crosses a coil around 55°F. Water condenses until the air leaving the coil is nearly saturated at that temperature. The difference in moisture, times the airflow, is the water you collect. Real coils vary with fan speed and refrigerant charge.</p>
+<script>
+function wSat(tF, rh) {                       // humidity ratio, lb water per lb dry air, at sea level
+  const tC = (tF - 32) / 1.8;
+  const pws = 0.61094 * Math.exp(17.625 * tC / (tC + 243.04)); // kPa
+  const pw = pws * rh;
+  return 0.622 * pw / (101.325 - pw);
+}
+function dewF(tF, rh) {
+  const tC = (tF - 32) / 1.8, g = Math.log(rh) + 17.625 * tC / (243.04 + tC);
+  return (243.04 * g / (17.625 - g)) * 1.8 + 32;
+}
+liveCalc(function () {
+  const tons = +$("tons").value, hrs = Math.min(24, Math.max(0, +$("hours").value || 0));
+  const T = +$("temp").value || 75, RH = Math.min(95, Math.max(5, +$("rh").value || 50)) / 100;
+  const cfm = 400 * tons, coil = 55;
+  const lbHr = Math.max(0, 4.5 * cfm * (wSat(T, RH) - wSat(coil, 0.95)));
+  const galDay = lbHr * hrs / 8.34;
+  const dp = dewF(T, RH);
+  const comfort = RH > 0.6 ? '<span class="warn">Your humidity is high. Mold and dust mites like anything over 60%.</span>'
+    : RH < 0.3 ? '<span class="warn">Your air is dry. Little water will be removed.</span>'
+    : '<span class="ok">Comfortable humidity range (30 to 60%).</span>';
+  $("out").innerHTML = '<div class="big">' + galDay.toFixed(1) + ' <small>gallons per day</small></div>' +
+    "<p>" + (galDay < 0.1 ? "At these conditions the coil is barely below the dew point, so almost no water condenses." :
+      "That's about " + Math.round(galDay * 16) + " cups, all going down a pipe the width of your finger.") + "</p>" +
+    '<div class="stats">' +
+    '<div class="stat"><b>' + (lbHr / 8.34).toFixed(2) + ' gal</b><span>per hour of running</span></div>' +
+    '<div class="stat"><b>' + Math.round(galDay * 30) + ' gal</b><span>per month</span></div>' +
+    '<div class="stat"><b>' + Math.round(dp) + '°F</b><span>your indoor dew point</span></div>' +
+    "</div><p>" + comfort + "</p>";
+});
+</script>
+</main>
+</body>
+</html>

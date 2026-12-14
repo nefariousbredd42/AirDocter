@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When should I change my air filter? Calculator | AirDocter</title>
+<meta name="description" content="Find out how often to change your furnace or AC air filter based on filter thickness, pets, allergies and season, and get a calendar reminder.">
+<meta property="og:title" content="When should I change my air filter? Calculator">
+<meta property="og:description" content="Find out how often to change your furnace or AC air filter based on filter thickness, pets, allergies and season, and get a calendar reminder.">
+<link rel="icon" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+</head>
+<body>
+<main class="wrap">
+<h1>When should I change my air filter?</h1>
+<p class="lede">A clogged filter makes your system work harder and can freeze your AC coil. Get your own change schedule and a reminder.</p>
+<div class="card grid">
+  <div><label for="thick">Filter thickness</label><select id="thick">
+    <option value="60">1 inch, basic fiberglass</option><option value="90" selected>1 inch, pleated</option>
+    <option value="120">2 inch pleated</option><option value="180">4 inch media</option><option value="270">5 inch media</option></select></div>
+  <div><label for="use">How hard is your system working right now?</label><select id="use">
+    <option value="0.8">Peak summer or winter, runs a lot</option><option value="1" selected>Normal</option><option value="1.3">Mild season, runs little</option></select></div>
+  <div><label for="pets">Furry pets</label><select id="pets">
+    <option value="1">None</option><option value="0.8">1 pet</option><option value="0.65">2 or more</option></select></div>
+  <div><label for="people">People in the home</label><select id="people">
+    <option value="1.1">1</option><option value="1" selected>2 to 3</option><option value="0.9">4 or more</option></select></div>
+  <div>
+    <label class="check"><input type="checkbox" id="allergy"> Someone has allergies or asthma</label>
+    <label class="check"><input type="checkbox" id="smoke"> Someone smokes indoors, or wildfire smoke</label>
+    <label class="check"><input type="checkbox" id="dust"> Renovation, dusty area, or dirt road nearby</label>
+  </div>
+  <div><label for="last">Last changed</label><input id="last" type="date"></div>
+</div>
+<div class="card result" id="out"></div>
+<div class="video" data-tool="air-filter"></div>
+<div class="card"><b>Filter tips</b>
+<ul class="tips">
+<li>The arrow on the filter edge points toward the furnace or air handler, away from the return grille.</li>
+<li>Higher MERV traps more but clogs faster. MERV 8 to 11 suits most homes; check your system can handle MERV 13.</li>
+<li>Write the date on the filter edge with a marker when you install it.</li>
+</ul>
+<p class="shop"><a id="buy" data-amazon="merv 11 air filter">Shop filters</a></p>
+</div>
+<script>
+liveCalc(function () {
+  let f = +$("use").value * +$("pets").value * +$("people").value;
+  if ($("allergy").checked) f *= 0.75;
+  if ($("smoke").checked) f *= 0.6;
+  if ($("dust").checked) f *= 0.6;
+  const days = Math.max(21, Math.round(+$("thick").value * f / 7) * 7);
+  const lastV = $("last").value;
+  let due, lead;
+  if (lastV) {
+    const l = new Date(lastV + "T12:00:00"), today = addDays(0);
+    due = new Date(l.getTime() + days * 86400000);
+    const left = Math.round((due - today) / 86400000);
+    lead = left < 0 ? '<p class="bad"><b>Overdue by ' + (-left) + ' days.</b> Change it now.</p>'
+      : left <= 7 ? '<p class="warn"><b>Due in ' + left + ' days.</b></p>' : '<p class="ok"><b>' + left + ' days left.</b></p>';
+    if (left < 0) due = today;
+  } else { due = addDays(days); lead = ""; }
+  const weeks = days / 7, label = days >= 56 ? "about every " + Math.round(days / 30.4) + " months" : "every " + weeks + " weeks";
+  window._filter = { days: days, due: due };
+  $("out").innerHTML = '<div class="big">' + days + ' <small>days between changes (' + label + ')</small></div>' + lead +
+    "<p>Next change: <b>" + fmtDate(due) + "</b></p>" +
+    '<button class="btn" id="rem">Add reminder to my calendar</button>';
+  $("rem").onclick = function () {
+    airdocterReminder("Change the HVAC air filter", "Swap your " + $("thick").selectedOptions[0].text +
+      " filter. Schedule from airdocter's filter calculator: every " + days + " days.", _filter.due, _filter.days);
+  };
+});
+</script>
+</main>
+</body>
+</html>
