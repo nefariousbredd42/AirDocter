@@ -1,0 +1,60 @@
+{
+  "id": "07-frozen-ac-coil",
+  "pillar": "Troubleshooting",
+  "title": "Ice on your AC",
+  "scenes": [
+    {
+      "scene": "coil_frost",
+      "say": "Ice on your AC? Don't chip it off. You can puncture the coil."
+    },
+    {
+      "scene": "checklist",
+      "say": "Turn cooling off, set the fan to ON to thaw it, and give it a few hours. Watch for extra water at the drain.",
+      "args": {
+        "items": [
+          "Cooling OFF",
+          "Fan ON",
+          "Wait to thaw"
+        ]
+      }
+    },
+    {
+      "scene": "filter_pull",
+      "say": "Then find the cause. A dirty filter is the most common one."
+    },
+    {
+      "scene": "vent_close",
+      "say": "Closed or blocked vents choke airflow too."
+    },
+    {
+      "scene": "text_card",
+      "say": "If it keeps freezing with a clean filter and open vents, call a pro. It could be low refrigerant.",
+      "args": {
+        "lines": [
+          "Still freezing?",
+          "Call a pro"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more AC fixes.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Ice on your AC? Don't chip it off",
+    "description": "How to thaw a frozen AC coil safely, and the usual causes: dirty filter, closed vents, low airflow. If it keeps freezing, call a pro.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#diy"
+    ],
+    "tool": "air-filter"
+  }
+}
