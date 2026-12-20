@@ -1,0 +1,55 @@
+{
+  "id": "08-thermostat-to-60",
+  "pillar": "HVAC myth",
+  "title": "Set it to 60?",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "Cranking your thermostat down to sixty doesn't cool your house any faster.",
+      "args": {
+        "lines": [
+          "Set it to 60\u00b0F",
+          "to cool faster?"
+        ]
+      }
+    },
+    {
+      "scene": "blower_ducts",
+      "say": "Most AC systems only have one speed. They put out the same cold air whether you set seventy two or sixty.",
+      "args": {
+        "closed": 0,
+        "gauge": false
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Setting it lower just means it runs longer, overshoots, and you pay for it.",
+      "args": {
+        "lines": [
+          "Same speed",
+          "Longer run",
+          "Bigger bill"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Set the temperature you actually want, and let it work. Follow for more.",
+      "args": {
+        "tagline": "One HVAC myth a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Setting it to 60 won't cool faster",
+    "description": "Most AC systems cool at one speed. A lower setpoint just runs longer and costs more. Set the temperature you want.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#hvacmyths"
+    ]
+  }
+}

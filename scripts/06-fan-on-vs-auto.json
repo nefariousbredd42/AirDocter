@@ -1,0 +1,52 @@
+{
+  "id": "06-fan-on-vs-auto",
+  "pillar": "HVAC myth",
+  "title": "Fan ON vs AUTO",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "Your thermostat fan setting could be making your house muggy.",
+      "args": {
+        "lines": [
+          "Fan: ON",
+          "or AUTO?"
+        ]
+      }
+    },
+    {
+      "scene": "condense",
+      "say": "When your AC runs, the cold coil pulls water out of the air. That's how it dries your house."
+    },
+    {
+      "scene": "blower_ducts",
+      "say": "But with the fan set to ON, the blower keeps running after cooling stops, and blows that water right back into your rooms.",
+      "args": {
+        "closed": 0,
+        "gauge": false
+      }
+    },
+    {
+      "scene": "meters",
+      "say": "The temperature looks fine, but the humidity creeps up. Sticky and clammy."
+    },
+    {
+      "scene": "closing_card",
+      "say": "In summer, set the fan to AUTO. Follow for more.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Why fan ON makes your house muggy",
+    "description": "With the thermostat fan on ON, the blower re-evaporates water off the AC coil and sends it back into the house. Use AUTO in cooling season.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#hvacmyths"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "09-merv-rating",
+  "pillar": "Maintenance",
+  "title": "Higher MERV isn't always better",
+  "scenes": [
+    {
+      "scene": "filter_arrow",
+      "say": "That premium air filter might be choking your system.",
+      "args": {
+        "size": "MERV 13"
+      }
+    },
+    {
+      "scene": "blower_strain",
+      "say": "Higher MERV filters catch smaller particles, but they also restrict more air. Some home systems can't push enough through them."
+    },
+    {
+      "scene": "coil_frost",
+      "say": "Too little airflow can mean higher bills, weaker cooling, and even a frozen coil."
+    },
+    {
+      "scene": "checklist",
+      "say": "Check what your system's manual recommends. For many homes, something in the middle, around MERV eight, is the sweet spot. And change it on time.",
+      "args": {
+        "items": [
+          "Check the manual",
+          "Mid-range MERV",
+          "Change it on time"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Is your fancy air filter hurting your AC?",
+    "description": "High-MERV filters can restrict airflow on systems not built for them. Check your system's recommendation and change the filter on time.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#airconditioning",
+      "#learnontiktok",
+      "#homemaintenance"
+    ],
+    "tool": "air-filter"
+  }
+}

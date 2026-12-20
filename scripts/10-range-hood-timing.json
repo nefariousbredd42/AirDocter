@@ -1,0 +1,54 @@
+{
+  "id": "10-range-hood-timing",
+  "pillar": "Kitchen safety",
+  "title": "Turn the hood on first",
+  "scenes": [
+    {
+      "scene": "hood_smoke",
+      "say": "Turn your range hood on before you start cooking, not after the smoke shows up."
+    },
+    {
+      "scene": "text_card",
+      "say": "It takes a few minutes to get air moving. Starting early catches smoke and steam before they spread.",
+      "args": {
+        "lines": [
+          "Hood ON",
+          "before cooking"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Leave it running for about ten minutes after you finish.",
+      "args": {
+        "lines": [
+          "Leave it on",
+          "~10 min after"
+        ]
+      }
+    },
+    {
+      "scene": "grease_filter",
+      "say": "And clean the filter regularly. A greasy filter barely pulls any air."
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more home safety tips.",
+      "args": {
+        "tagline": "Home + HVAC tips"
+      }
+    }
+  ],
+  "post": {
+    "title": "You're using your range hood wrong",
+    "description": "Turn the range hood on before cooking, leave it on about ten minutes after, and keep the filter clean.",
+    "hashtags": [
+      "#kitchentips",
+      "#homeowner",
+      "#cooking",
+      "#homesafety",
+      "#learnontiktok"
+    ],
+    "tool": "hood-filter"
+  }
+}
