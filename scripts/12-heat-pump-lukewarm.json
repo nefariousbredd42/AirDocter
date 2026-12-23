@@ -1,0 +1,76 @@
+{
+  "id": "12-heat-pump-lukewarm",
+  "pillar": "HVAC myth",
+  "title": "Heat pump feels lukewarm",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "Your heat pump isn't broken. Its air just feels cool to your hand.",
+      "args": {
+        "lines": [
+          "Heat pump",
+          "blowing cool air?"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "A furnace blows air around a hundred and twenty degrees or more. A heat pump is often closer to ninety.",
+      "args": {
+        "lines": [
+          "Furnace: 120\u00b0F+",
+          "Heat pump: ~90\u00b0F"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Ninety degree air is cooler than your skin, so it feels lukewarm. But it's still heating the house.",
+      "args": {
+        "lines": [
+          "Cooler than skin",
+          "Still heating"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Heat pumps run longer and steadier. That's normal, and it's efficient.",
+      "args": {
+        "lines": [
+          "Longer, steady runs",
+          "= normal"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "If the house isn't keeping up, or the air is room temperature for a long time, call a pro.",
+      "args": {
+        "lines": [
+          "Not keeping up?",
+          "Call a pro"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more heat pump tips.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Why your heat pump blows \"cold\" air",
+    "description": "Heat pump air is often around 90\u00b0F, cooler than your skin, so it feels lukewarm. Long, steady run times are normal.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#learnontiktok",
+      "#heatpump",
+      "#heating"
+    ]
+  }
+}

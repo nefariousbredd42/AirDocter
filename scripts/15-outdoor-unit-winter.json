@@ -1,0 +1,61 @@
+{
+  "id": "15-outdoor-unit-winter",
+  "pillar": "Maintenance",
+  "title": "Heat pump in winter",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "Your heat pump's outdoor unit needs room to breathe, even in winter.",
+      "args": {
+        "lines": [
+          "Outdoor unit",
+          "in winter"
+        ]
+      }
+    },
+    {
+      "scene": "checklist",
+      "say": "Keep about two feet clear around it. Brush off snow and leaves gently, and keep the top clear too.",
+      "args": {
+        "items": [
+          "2 feet clear",
+          "Brush off snow",
+          "Top uncovered"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Some frost and even a puff of steam is normal. That's the defrost cycle doing its job.",
+      "args": {
+        "lines": [
+          "Frost + steam",
+          "= defrost, normal"
+        ]
+      }
+    },
+    {
+      "scene": "coil_frost",
+      "say": "But if it's caked in thick ice that won't go away, don't chip at it. Call a pro."
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more winter tips.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Do this for your heat pump after it snows",
+    "description": "Keep about two feet clear around the outdoor unit and brush off snow gently. Light frost and steam during defrost is normal; thick ice that stays is not.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#learnontiktok",
+      "#heatpump",
+      "#winter"
+    ]
+  }
+}

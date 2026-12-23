@@ -1,0 +1,61 @@
+{
+  "id": "11-leaky-ducts",
+  "pillar": "Efficiency",
+  "title": "Leaky ducts",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "A big chunk of the air you pay to heat or cool may never reach your rooms.",
+      "args": {
+        "lines": [
+          "Where does",
+          "your air go?"
+        ]
+      }
+    },
+    {
+      "scene": "blower_ducts",
+      "say": "Your system pushes air through ducts that often run through the attic or crawlspace.",
+      "args": {
+        "closed": 0,
+        "gauge": false
+      }
+    },
+    {
+      "scene": "duct_leak",
+      "say": "In a typical home, twenty to thirty percent of that air leaks out through gaps and loose joints.",
+      "args": {
+        "where": "ATTIC"
+      }
+    },
+    {
+      "scene": "checklist",
+      "say": "Seal the joints you can reach with mastic or foil tape, not cloth duct tape. For the rest, ask about professional duct sealing.",
+      "args": {
+        "items": [
+          "Find loose joints",
+          "Mastic or foil tape",
+          "Pro duct sealing"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more ways to cut your bill.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Your ducts might be leaking 30% of your air",
+    "description": "Typical duct systems lose 20 to 30 percent of their air through leaks. Seal reachable joints with mastic or foil tape, not cloth duct tape.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#learnontiktok",
+      "#energysaving"
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "14-blocked-returns",
+  "pillar": "Maintenance",
+  "title": "Blocked return vents",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "That couch over your return vent is choking your system.",
+      "args": {
+        "lines": [
+          "Couch over",
+          "the return vent?"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Return vents are where your system breathes in. Usually the big grille with no airflow coming out.",
+      "args": {
+        "lines": [
+          "Return = intake",
+          "Big grille"
+        ]
+      }
+    },
+    {
+      "scene": "blower_strain",
+      "say": "Block them, and it's like a clogged filter. Less air, longer run times, higher bills."
+    },
+    {
+      "scene": "checklist",
+      "say": "Keep returns clear of furniture, rugs, and curtains, and vacuum the grille when it gets dusty.",
+      "args": {
+        "items": [
+          "No furniture",
+          "No rugs or curtains",
+          "Vacuum the grille"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Let it breathe. Follow for more.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Is your furniture choking your HVAC?",
+    "description": "Blocked return vents starve your system of air, just like a dirty filter. Keep them clear and dust-free.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#learnontiktok",
+      "#homemaintenance"
+    ],
+    "tool": "air-filter"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "13-emergency-heat",
+  "pillar": "Efficiency",
+  "title": "Emergency heat",
+  "scenes": [
+    {
+      "scene": "text_card",
+      "say": "That emergency heat setting on your thermostat could double your heating bill.",
+      "args": {
+        "lines": [
+          "EM HEAT",
+          "Leave it OFF"
+        ]
+      }
+    },
+    {
+      "scene": "text_card",
+      "say": "Emergency heat shuts off the heat pump and runs electric heat strips only.",
+      "args": {
+        "lines": [
+          "Heat pump OFF",
+          "Heat strips ON"
+        ]
+      }
+    },
+    {
+      "scene": "blower_strain",
+      "say": "Those strips can cost two to three times as much to run for the same heat."
+    },
+    {
+      "scene": "text_card",
+      "say": "Your system already adds backup heat on its own when it needs it. Only use emergency heat if the heat pump is broken, and call for service.",
+      "args": {
+        "lines": [
+          "Only if it's broken",
+          "then call a pro"
+        ]
+      }
+    },
+    {
+      "scene": "closing_card",
+      "say": "Follow for more ways to save.",
+      "args": {
+        "tagline": "One HVAC tip a day"
+      }
+    }
+  ],
+  "post": {
+    "title": "Stop using Emergency Heat",
+    "description": "Emergency heat runs only the electric heat strips, which can cost two to three times more. Use it only if your heat pump has failed.",
+    "hashtags": [
+      "#hvac",
+      "#hvactips",
+      "#homeowner",
+      "#learnontiktok",
+      "#heatpump",
+      "#heating"
+    ]
+  }
+}
